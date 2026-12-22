@@ -108,22 +108,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-12
-            name: mac-cpython
-            cibw:
-              build: "cp*"
-
-          # - os: macos-12
-          #   name: mac-pypy
-          #   cibw:
-          #     build: "pp*"
-
-          - os: macos-14
-            name: mac-arm
-            cibw:
-              arch: universal2
-              build: "cp*"
-
           - name: manylinux-x86_64
             cibw:
               arch: x86_64
@@ -157,28 +141,6 @@ jobs:
             cibw:
               arch: riscv64
               build: "*musllinux*"
-
-          - name: win32
-            os: windows-2019
-            architecture: x86
-            cibw:
-              build: "cp*win32"
-              # free-threaded doesn't seem to work on Windows
-              skip: "*t-win*"
-
-          # - os: windows-2019
-          #   name: win-pypy
-          #   architecture: x64
-          #   cibw:
-          #     build: "pp*win_amd64"
-
-          - os: windows-2019
-            name: win_amd64
-            architecture: x64
-            cibw:
-              build: "cp*win_amd64"
-              # free-threaded doesn't seem to work on Windows
-              skip: "*t-win*"
 
           - os: windows-2022
             name: win_arm64
